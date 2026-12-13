@@ -2416,12 +2416,14 @@ function grantClearRewardCard() {
   const finalSource = poolSource.length > 0 ? poolSource : ['strike', 'guard'];
   const nPool = finalSource.filter(id => CARD_DEFS[id].rarity === 'N');
   const rPool = finalSource.filter(id => CARD_DEFS[id].rarity === 'R');
+  const srPool = finalSource.filter(id => CARD_DEFS[id].rarity === 'SR');
   const urPool = finalSource.filter(id => CARD_DEFS[id].rarity === 'UR');
 
   let chosenList = finalSource;
   const roll = Math.random();
-  if (roll < 0.04 && urPool.length > 0) chosenList = urPool;
-  else if (roll < 0.24 && rPool.length > 0) chosenList = rPool;
+  if (roll < 0.03 && urPool.length > 0) chosenList = urPool;
+  else if (roll < 0.10 && srPool.length > 0) chosenList = srPool;
+  else if (roll < 0.40 && rPool.length > 0) chosenList = rPool;
   else if (nPool.length > 0) chosenList = nPool;
 
   const pickedId = chosenList[Math.floor(Math.random() * chosenList.length)];
