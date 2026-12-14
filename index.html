@@ -1321,7 +1321,7 @@ const CARD_DEFS = {
   regenOrb: { id:'regenOrb', name:'リジェネオーブ', type:'回復', isPhysical:false, icon:'🌿', cost:1, exhaust:false, rarity:'R', sellPrice:15,
     desc:(lv)=>`毎ターン終了時に最大HPの <b>${5 + lv*2}%</b> を回復。` },
   mana: { id:'mana', name:'マナチャージ', type:'ドロー・マナ', isPhysical:false, icon:'💎', cost:0, exhaust:true, rarity:'N', sellPrice:6,
-    desc:(lv)=>`マナを <b>+${1 + Math.floor(lv/4)}</b> 回復する（消滅）。` },
+    desc:(lv)=>`マナを <b>+${1 + Math.floor(lv/2)}</b> 回復する（消滅）。` },
   draw: { id:'draw', name:'クイックドロー', type:'ドロー・マナ', isPhysical:false, icon:'📖', cost:1, exhaust:false, rarity:'N', sellPrice:6,
     desc:(lv)=>`山札からカードを <b>${Math.min(MAX_DRAW_PER_ACTION, 2 + Math.floor(lv/2))}</b> 枚引く（最大Lv.${DRAW_CARD_MAX_LV}）。` },
   highlanderDraw: { id:'highlanderDraw', name:'ハイランダーの叡智', type:'ハイランダー', isPhysical:false, icon:'📖', cost:1, exhaust:true, rarity:'SR', sellPrice:30,
