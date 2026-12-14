@@ -1323,7 +1323,7 @@ const CARD_DEFS = {
   regenOrb: { id:'regenOrb', name:'リジェネオーブ', type:'回復', isPhysical:false, icon:'🌿', cost:1, exhaust:false, rarity:'R', sellPrice:15,
     desc:(lv)=>`毎ターン終了時に最大HPの <b>${5 + lv*2}%</b> を回復。` },
   mana: { id:'mana', name:'マナチャージ', type:'ドロー・マナ', isPhysical:false, icon:'💎', cost:0, exhaust:true, rarity:'N', sellPrice:6,
-    desc:(lv)=>`マナを <b>+${1 + Math.floor(lv/4)}</b> 回復する（消滅）。` },
+    desc:(lv)=>`マナを <b>${Math.floor(lv)}</b> 回復する（消滅）。` },
   draw: { id:'draw', name:'クイックドロー', type:'ドロー・マナ', isPhysical:false, icon:'📖', cost:1, exhaust:false, rarity:'N', sellPrice:6,
     desc:(lv)=>`山札からカードを <b>${Math.min(MAX_DRAW_PER_ACTION, 2 + Math.floor(lv/2))}</b> 枚引く（最大Lv.${DRAW_CARD_MAX_LV}）。` },
   highlanderDraw: { id:'highlanderDraw', name:'ハイランダーの叡智', type:'ハイランダー', isPhysical:false, icon:'📖', cost:1, exhaust:true, rarity:'SR', sellPrice:30,
@@ -1380,7 +1380,7 @@ const CARD_DEFS = {
   reckless: { id:'reckless', name:'命知らず', type:'物理', isPhysical:true, icon:'💥', cost:1, exhaust:false, rarity:'R', sellPrice:15,
     desc:(_lv, _c, _b, mana)=>`残マナ(${mana ?? 0})全消費で【物理】<b>10 + (消費マナ×9)</b> ダメージ。` },
   fateDraw: { id:'fateDraw', name:'運命のドロー', type:'ドロー・マナ', isPhysical:false, icon:'🎴', cost:0, exhaust:false, rarity:'UR', sellPrice:75,
-    desc:()=>`山札の一番上のカードの<b>コストを0にして引く</b>（最大Lv.3）。` },
+    desc:()=>`山札の一番上のカードの<b>コストを0にして引く</b>。` },
 
   mashinSlash: { id:'mashinSlash', name:'魔神の一閃', type:'物理', isPhysical:true, icon:'⚡', cost:2, exhaust:false, rarity:'SR', sellPrice:30,
     desc:(lv)=>`約50%でミス。命中時は<b>会心確定（基礎${24 + lv*6}・メタル貫通）</b>。` },
